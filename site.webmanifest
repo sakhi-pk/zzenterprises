@@ -1,7 +1,7 @@
 {
   "name": "ZZ Enterprises",
   "short_name": "ZZ",
-  "start_url": "../",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#FFFFFF",
   "theme_color": "#0B2545",
