@@ -66,6 +66,8 @@
     .input { @apply mt-1.5 block min-h-12 w-full rounded-lg border border-navy/20 bg-white px-3 text-base text-charcoal; }
     .chip { @apply inline-flex min-h-10 items-center rounded-full border border-navy/15 px-4 text-sm text-navy hover:border-brand-ink hover:text-brand-ink; }
     .navlink { @apply text-sm font-medium text-charcoal hover:text-brand-ink; }
+    .calc-tab { @apply inline-flex min-h-12 items-center rounded-lg border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold; }
+    .calc-tab[aria-selected="true"] { @apply border-gold bg-gold text-navy; }
   }
 </style>
 
@@ -186,6 +188,14 @@
         "@type": "Answer",
         "text": "Yes. You can talk to us in English or Urdu, on WhatsApp or by phone."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How much would I pay each month or quarter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the buyer calculator on this page. Enter the price, down payment and plan length to see each installment and the total, or switch to Investment check to test a holding period. Then send the plan to us on WhatsApp."
+      }
     }
   ]
 }
@@ -203,6 +213,7 @@
     </a>
     <nav aria-label="Main" class="hidden items-center gap-5 xl:flex">
       <a class="navlink" href="#properties">Properties</a>
+      <a class="navlink" href="#calculator">Calculator</a>
       <a class="navlink" href="#services">Services</a>
       <a class="navlink" href="#areas">Areas</a>
       <a class="navlink" href="#explore">Explore Islamabad</a>
@@ -219,6 +230,7 @@
   <nav id="mobileNav" aria-label="Mobile" class="hidden border-t border-navy/10 bg-white xl:hidden">
     <div class="wrap grid py-2">
       <a class="navlink py-3" href="#properties">Properties</a>
+      <a class="navlink py-3" href="#calculator">Calculator</a>
       <a class="navlink py-3" href="#services">Services</a>
       <a class="navlink py-3" href="#areas">Areas</a>
       <a class="navlink py-3" href="#explore">Explore Islamabad</a>
@@ -301,6 +313,76 @@
     <p class="mt-3 max-w-2xl leading-7">Tap WhatsApp on any plot for today's price and availability. Before you pay, check the exact plot and its approval status.</p>
     <div id="listingGrid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
     <noscript><p class="mt-6">Please <a class="font-semibold text-brand-ink underline" href="https://wa.me/923457399984">message us on WhatsApp</a> for current options.</p></noscript>
+  </div>
+</section>
+
+<!-- 3b. BUYER CALCULATOR: installment plan + investment check -->
+<section id="calculator" class="bg-navy py-16 text-white sm:py-20">
+  <div class="wrap">
+    <p class="eyebrow text-white">Buyer calculator</p>
+    <h2 class="h2 text-white">Know your numbers before you visit</h2>
+    <p class="mt-3 max-w-2xl leading-7 text-white/80">Work out the down payment, each installment and the full cost, or test what a plot could be worth after a few years. Then send the plan to an advisor in one tap.</p>
+
+    <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Calculator type">
+      <button type="button" role="tab" id="calcTab-plan" aria-controls="calcPlan" aria-selected="true" class="calc-tab">Installment plan</button>
+      <button type="button" role="tab" id="calcTab-invest" aria-controls="calcInvest" aria-selected="false" class="calc-tab">Investment check</button>
+    </div>
+
+    <div class="mt-4 grid gap-6 lg:grid-cols-5">
+      <div class="card p-5 text-charcoal sm:p-7 lg:col-span-3">
+        <form id="calcPlan" role="tabpanel" aria-labelledby="calcTab-plan" class="grid gap-4 sm:grid-cols-2" onsubmit="return false">
+          <label class="field sm:col-span-2">Total price (PKR)
+            <input class="input" id="cpPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" value="7500000">
+          </label>
+          <label class="field">Down payment (%)
+            <input class="input" id="cpDown" name="down" type="number" inputmode="decimal" min="0" max="100" step="any" value="25">
+          </label>
+          <label class="field">Plan length (years)
+            <input class="input" id="cpYears" name="years" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="3">
+          </label>
+          <label class="field">Installments
+            <select class="input" id="cpFreq" name="freq">
+              <option value="12">Monthly</option>
+              <option value="4" selected>Quarterly</option>
+              <option value="2">Every 6 months</option>
+            </select>
+          </label>
+          <label class="field">Payment on possession (%)
+            <input class="input" id="cpBalloon" name="balloon" type="number" inputmode="decimal" min="0" max="100" step="any" value="0">
+          </label>
+          <label class="field sm:col-span-2">Transfer and other charges (PKR, optional)
+            <input class="input" id="cpCharges" name="charges" type="number" inputmode="numeric" min="0" step="1000" value="0" placeholder="Ask us for the current figure">
+          </label>
+        </form>
+
+        <form id="calcInvest" role="tabpanel" aria-labelledby="calcTab-invest" class="hidden grid gap-4 sm:grid-cols-2" onsubmit="return false">
+          <label class="field sm:col-span-2">Total price (PKR)
+            <input class="input" id="ciPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" value="7500000">
+          </label>
+          <label class="field">Transfer and other charges (PKR)
+            <input class="input" id="ciCharges" name="charges" type="number" inputmode="numeric" min="0" step="1000" value="0">
+          </label>
+          <label class="field">How long you'll hold (years)
+            <input class="input" id="ciYears" name="years" type="number" inputmode="decimal" min="1" max="30" step="1" value="5">
+          </label>
+          <label class="field">Price change per year (%), your estimate
+            <input class="input" id="ciGrowth" name="growth" type="number" inputmode="decimal" min="-50" max="100" step="any" value="0">
+          </label>
+          <label class="field">Monthly rent (PKR, if rented)
+            <input class="input" id="ciRent" name="rent" type="number" inputmode="numeric" min="0" step="500" value="0">
+          </label>
+        </form>
+      </div>
+
+      <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/15 sm:p-7 lg:col-span-2">
+        <dl id="calcOut" class="grid gap-3" aria-live="polite"></dl>
+        <p id="calcNote" class="mt-4 text-xs leading-5 text-white/70"></p>
+        <div class="mt-5 grid gap-2">
+          <a id="calcSend" class="btn-primary" href="https://wa.me/923457399984" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="calculator">Send this plan on WhatsApp</a>
+          <a class="btn-outline" data-wa="I have worked out my budget on your calculator and would like to book a site visit." href="https://wa.me/923457399984">Book a site visit</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -678,6 +760,7 @@
         <details class="card p-5" data-keywords="abroad overseas foreign dubai uk usa saudi canada remote outside pakistan"><summary class="cursor-pointer font-semibold text-navy">I live abroad. Can you help me buy in Islamabad?</summary><p class="mt-3 leading-7">Yes. Message us on WhatsApp with your requirement and we will share options and details there. A viewing can be arranged for you or someone you trust.</p></details>
         <details class="card p-5" data-keywords="office address location where visit meet blue area"><summary class="cursor-pointer font-semibold text-navy">Where is your office?</summary><p class="mt-3 leading-7">Our office is in Blue Area, Islamabad. Please message us on WhatsApp to confirm the address and a time before you visit.</p></details>
         <details class="card p-5" data-keywords="urdu english language baat"><summary class="cursor-pointer font-semibold text-navy">Do you speak Urdu?</summary><p class="mt-3 leading-7">Yes. You can talk to us in English or Urdu, on WhatsApp or by phone.</p></details>
+        <details class="card p-5" data-keywords="calculator calculate installment monthly quarterly down payment budget afford hisaab investment return roi"><summary class="cursor-pointer font-semibold text-navy">How much would I pay each month or quarter?</summary><p class="mt-3 leading-7">Use the buyer calculator on this page. Enter the price, down payment and plan length to see each installment and the total, or switch to Investment check to test a holding period. Then send the plan to us on WhatsApp.</p></details>
       </div>
     </div>
   </div>
@@ -1071,6 +1154,76 @@ const inventoryData = [
   conv.addEventListener("input", convert);
   conv.addEventListener("change", convert);
   convert();
+
+  /* ---------- Buyer calculator ---------- */
+  const pkr = (n) => {
+    if (!isFinite(n)) return "–";
+    const sign = n < 0 ? "-" : "", a = Math.abs(n);
+    const full = Math.round(a).toLocaleString("en-PK");
+    if (a >= 1e7) return `${sign}Rs ${(a / 1e7).toLocaleString("en-PK", { maximumFractionDigits: 2 })} crore`;
+    if (a >= 1e5) return `${sign}Rs ${(a / 1e5).toLocaleString("en-PK", { maximumFractionDigits: 2 })} lakh`;
+    return `${sign}Rs ${full}`;
+  };
+  const num = (id) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+  const numSigned = (id) => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  const FREQ = { 12: "monthly", 4: "quarterly", 2: "six-monthly" };
+  let calcMode = "plan", calcSummary = "";
+
+  const calcPlan = () => {
+    const price = num("#cpPrice"), downPct = Math.min(num("#cpDown"), 100), balloonPct = Math.min(num("#cpBalloon"), 100 - downPct);
+    const years = Math.max(num("#cpYears"), 0.5), per = +$("#cpFreq").value, charges = num("#cpCharges");
+    const down = price * downPct / 100, balloon = price * balloonPct / 100;
+    const count = Math.max(1, Math.round(years * per));
+    const each = (price - down - balloon) / count;
+    const total = price + charges;
+    const rows = [
+      ["Down payment", pkr(down), `${downPct}% of the price`],
+      [`Each ${FREQ[per]} installment`, pkr(each), `${count} installments over ${years} years`],
+      balloon ? ["On possession", pkr(balloon), `${balloonPct}% of the price`] : null,
+      charges ? ["Transfer and other charges", pkr(charges), "as you entered"] : null,
+      ["Total you pay", pkr(total), "price plus the charges you entered"]
+    ].filter(Boolean);
+    calcSummary = `I used your installment calculator: price ${pkr(price)}, down payment ${pkr(down)} (${downPct}%), ${count} ${FREQ[per]} installments of ${pkr(each)}${balloon ? `, ${pkr(balloon)} on possession` : ""}, total ${pkr(total)}. Please share plots that fit this plan.`;
+    return { rows, note: "A guide only. The developer's own payment plan and the current charges decide the real figures." };
+  };
+
+  const calcInvest = () => {
+    const price = num("#ciPrice"), charges = num("#ciCharges"), years = Math.max(num("#ciYears"), 1);
+    const growth = numSigned("#ciGrowth"), rent = num("#ciRent");
+    const cost = price + charges;
+    const value = price * Math.pow(1 + growth / 100, years);
+    const rentTotal = rent * 12 * years;
+    const gain = value + rentTotal - cost;
+    const perYear = cost > 0 ? (Math.pow((value + rentTotal) / cost, 1 / years) - 1) * 100 : 0;
+    const yieldPct = price > 0 ? rent * 12 / price * 100 : 0;
+    const rows = [
+      ["You put in", pkr(cost), "price plus charges"],
+      [`Value after ${years} years`, pkr(value), `at ${growth}% a year, your estimate`],
+      rent ? ["Rent collected", pkr(rentTotal), `${yieldPct.toLocaleString("en-PK", { maximumFractionDigits: 1 })}% a year on the price`] : null,
+      [gain >= 0 ? "Estimated gain" : "Estimated loss", pkr(Math.abs(gain)), `about ${perYear.toLocaleString("en-PK", { maximumFractionDigits: 1 })}% a year`]
+    ].filter(Boolean);
+    calcSummary = `I used your investment check: price ${pkr(price)}, charges ${pkr(charges)}, holding ${years} years at ${growth}% a year${rent ? `, rent ${pkr(rent)} a month` : ""}. Estimated value ${pkr(value)}. Please advise on options that fit.`;
+    return { rows, note: "These figures use your own estimates. Property prices can fall as well as rise, and no return is promised." };
+  };
+
+  const renderCalc = () => {
+    const { rows, note } = calcMode === "plan" ? calcPlan() : calcInvest();
+    $("#calcOut").innerHTML = rows.map(([k, v, sub], i) =>
+      `<div class="${i === rows.length - 1 ? "border-t border-white/20 pt-3" : ""}"><dt class="text-sm text-white/75">${esc(k)}</dt><dd class="font-display text-2xl font-extrabold ${i === rows.length - 1 ? "text-gold" : "text-white"}">${esc(v)}</dd><dd class="text-xs text-white/60">${esc(sub)}</dd></div>`).join("");
+    $("#calcNote").textContent = note;
+    $("#calcSend").href = waUrl(calcSummary);
+  };
+  $$("#calcPlan, #calcInvest").forEach((f) => { f.addEventListener("input", renderCalc); f.addEventListener("change", renderCalc); });
+  $$("#calculator [role=tab]").forEach((tab) => tab.addEventListener("click", () => {
+    calcMode = tab.id === "calcTab-plan" ? "plan" : "invest";
+    $$("#calculator [role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    $("#calcPlan").classList.toggle("hidden", calcMode !== "plan");
+    $("#calcInvest").classList.toggle("hidden", calcMode !== "invest");
+    renderCalc();
+    track("calculator_tab", { label: calcMode });
+  }));
+  $("#calcSend").addEventListener("click", () => track("calculator_send", { label: calcMode }));
+  renderCalc();
 
   /* ---------- FAQ assistant ---------- */
   const botPanel = $("#botPanel"), botLog = $("#botLog"), botInput = $("#botInput"), botLauncher = $("#botLauncher");

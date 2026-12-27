@@ -18,6 +18,7 @@
   ],
   "shortcuts": [
     { "name": "Current properties", "url": "./?ref=APP#properties", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Buyer calculator", "url": "./?ref=APP#calculator", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Sectors and societies", "url": "./?ref=APP#explore", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Marla converter", "url": "./?ref=APP#tools", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
