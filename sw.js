@@ -1,6 +1,6 @@
 /* ZZ Enterprises app: keeps the site working offline and loading fast.
    Change VERSION whenever you publish, so phones pick up the new files. */
-const VERSION = "zz-2026-12-27c";
+const VERSION = "zz-2026-12-27d";
 const CORE = [
   "./", "index.html", "offline.html", "site.webmanifest",
   "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
