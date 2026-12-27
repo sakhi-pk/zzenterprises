@@ -1,11 +1,11 @@
 /* ZZ Enterprises app: keeps the site working offline and loading fast.
    Change VERSION whenever you publish, so phones pick up the new files. */
-const VERSION = "zz-2026-12-27d";
+const VERSION = "zz-2026-12-27e";
 const CORE = [
   "./", "index.html", "offline.html", "site.webmanifest",
   "favicon.ico", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
   "hero-property.jpg", "bahria-enclave-gate.jpg", "margalla-enclave-gate.jpg",
-  "assets/img/logo.webp", "assets/img/area-park-view-city.webp",
+  "assets/img/logo.webp", "assets/img/hero-islamabad.webp", "assets/img/hero-islamabad-800.webp", "assets/img/area-park-view-city.webp",
   "assets/img/listing-pvc-f.webp", "assets/img/listing-pvc-h.webp", "assets/img/listing-pvc-j.webp",
   "assets/img/service-residential.webp", "assets/img/service-commercial.webp"
 ];
