@@ -1,26 +1,24 @@
 {
-  "name": "ZZ Enterprises",
-  "short_name": "ZZ",
-  "start_url": "./",
-  "display": "browser",
+  "id": "./",
+  "name": "ZZ Enterprises | Realtors & Property Advisors",
+  "short_name": "ZZ Enterprises",
+  "description": "Buy, sell, rent and invest in Islamabad's CDA sectors and well-known societies, with WhatsApp contact.",
+  "start_url": "./?ref=APP",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#FFFFFF",
   "theme_color": "#0B2545",
+  "lang": "en-PK",
+  "categories": ["business", "lifestyle"],
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Current properties", "url": "./?ref=APP#properties", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Sectors and societies", "url": "./?ref=APP#explore", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Marla converter", "url": "./?ref=APP#tools", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

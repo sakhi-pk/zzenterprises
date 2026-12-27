@@ -6,7 +6,7 @@
  */
 const AREAS = {
   "Park View City": "Park View City",
-  "DHA Margalla Enclave": "Margalla Enclave",
+  "Margalla Enclave": "Margalla Enclave",
   "Bahria Enclave": "Bahria Enclave"
 };
 const KEYWORDS = ["PARKVIEW", "MARGALLA", "BAHRIA"];
