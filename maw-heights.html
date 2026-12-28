@@ -6,7 +6,7 @@
 <title>MAW Heights | A ZZ Enterprises project in Park View City, Islamabad</title>
 <meta name="description" content="MAW Heights by ZZ Enterprises: shops, offices and studio, one-bed and two-bed apartments on a 1 Kanal plot in Park View City, Islamabad. Follow construction progress and register your interest on WhatsApp.">
 <link rel="canonical" href="https://zzenterprises.org/maw-heights.html">
-<meta name="theme-color" content="#0B2545">
+<meta name="theme-color" content="#01325A">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZZ Enterprises">
@@ -36,14 +36,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
   @theme {
-    --color-navy: #0B2545;
-    --color-navy-soft: #0F3D68;
-    --color-brand: #0095D9;
-    --color-brand-light: #0EA5E9;
-    --color-brand-ink: #0369A1;
-    --color-gold: #C9A94E;
-    --color-charcoal: #26313D;
-    --color-mist: #F5FAFE;
+    /* ZZ Enterprises brand palette, from the logo: sky #01A7EC and ocean #015593 */
+    --color-navy: #01325A;        /* deep shade of the logo's ocean blue: dark bands, headings */
+    --color-navy-soft: #015593;   /* logo ocean blue: hover on dark */
+    --color-brand: #01A7EC;       /* logo sky blue */
+    --color-brand-light: #01A7EC; /* focus rings */
+    --color-brand-ink: #015593;   /* logo ocean blue: buttons and links */
+    --color-accent: #01A7EC;      /* logo sky blue: badges, highlights */
+    --color-charcoal: #15304A;    /* body text, dark shade of the logo blue */
+    --color-mist: #EAF6FD;        /* light tint of the logo sky blue: soft bands */
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
@@ -55,7 +56,7 @@
   @layer components {
     .wrap { @apply mx-auto w-full max-w-6xl px-5; }
     .eyebrow { @apply mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink; }
-    .eyebrow::before { content: ""; @apply h-px w-8 bg-gold; }
+    .eyebrow::before { content: ""; @apply h-px w-8 bg-accent; }
     .h2 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
     .btn-primary, .btn-navy, .btn-outline { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors; }
     .btn-primary { @apply bg-brand-ink text-white hover:bg-navy-soft; }
@@ -70,8 +71,8 @@
     .hero-purpose[aria-checked="true"] { @apply bg-navy text-white hover:bg-navy; }
     .hero-type { @apply flex min-h-14 items-center gap-2 rounded-xl border border-navy/15 bg-white px-3 text-left text-sm font-semibold text-navy transition-colors hover:border-brand-ink hover:bg-mist; }
     .hero-type svg { @apply h-6 w-6 shrink-0 fill-none stroke-brand-ink; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .calc-tab { @apply inline-flex min-h-12 items-center rounded-lg border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold; }
-    .calc-tab[aria-selected="true"] { @apply border-gold bg-gold text-navy; }
+    .calc-tab { @apply inline-flex min-h-12 items-center rounded-lg border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent; }
+    .calc-tab[aria-selected="true"] { @apply border-accent bg-accent text-navy; }
   }
 </style>
 </head>
@@ -125,12 +126,12 @@
   <div class="absolute inset-0 -z-10 opacity-20" aria-hidden="true" style="background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:44px 44px"></div>
   <div class="wrap grid gap-10 pt-12 pb-14 sm:pt-16 lg:grid-cols-5 lg:items-end lg:pt-20">
     <div class="lg:col-span-3">
-      <p class="inline-flex rounded-full bg-gold px-4 py-1.5 text-xs font-bold tracking-wide text-navy sm:text-sm">A ZZ Enterprises project</p>
+      <p class="inline-flex rounded-full bg-accent px-4 py-1.5 text-xs font-bold tracking-wide text-navy sm:text-sm">A ZZ Enterprises project</p>
       <h1 class="mt-5 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl">MAW Heights</h1>
       <p class="mt-3 text-xl font-semibold text-white/90 sm:text-2xl">Shops, offices and apartments in Park View City, Islamabad</p>
       <p class="mt-4 max-w-2xl text-lg leading-8 text-white/85">A new building on a 1 Kanal plot, with retail at street level, office floors and studio, one-bed and two-bed homes above. Register your interest early and hear every update first.</p>
       <div class="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-        <a class="btn-primary bg-gold text-navy hover:bg-white" data-wa="I am interested in MAW Heights in Park View City. Please share the details, unit options and payment plan." href="https://wa.me/923457399984">Register Interest on WhatsApp</a>
+        <a class="btn-primary bg-accent text-navy hover:bg-white" data-wa="I am interested in MAW Heights in Park View City. Please share the details, unit options and payment plan." href="https://wa.me/923457399984">Register Interest on WhatsApp</a>
         <a class="btn-outline border-white/40 bg-transparent text-white hover:border-white hover:text-white" href="#progress">See Construction Progress</a>
       </div>
     </div>
@@ -138,7 +139,7 @@
       <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt class="text-sm text-white/75">Location</dt><dd class="mt-1 font-display text-lg font-bold text-white">Park View City</dd></div>
       <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt class="text-sm text-white/75">Plot</dt><dd class="mt-1 font-display text-lg font-bold text-white">1 Kanal</dd></div>
       <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt class="text-sm text-white/75">Units</dt><dd class="mt-1 font-display text-lg font-bold text-white">Shops, offices, apartments</dd></div>
-      <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt class="text-sm text-white/75">Stage</dt><dd id="stageNow" class="mt-1 font-display text-lg font-bold text-gold">Excavation</dd></div>
+      <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20"><dt class="text-sm text-white/75">Stage</dt><dd id="stageNow" class="mt-1 font-display text-lg font-bold text-accent">Excavation</dd></div>
     </dl>
   </div>
 </section>
@@ -150,19 +151,19 @@
     <h2 class="h2">One building, three ways to own</h2>
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       <article class="card flex flex-col p-6">
-        <p class="font-display text-sm font-bold text-gold">Street level</p>
+        <p class="font-display text-sm font-bold text-accent">Street level</p>
         <h3 class="mt-1 text-xl font-bold">Shops</h3>
         <p class="mt-2 grow leading-7">Retail units for business owners and investors who want a shop of their own in Park View City.</p>
         <a class="btn-outline mt-5" data-wa="I am interested in a shop in MAW Heights. Please share available units and the payment plan." href="https://wa.me/923457399984">Ask about shops</a>
       </article>
       <article class="card flex flex-col p-6">
-        <p class="font-display text-sm font-bold text-gold">Office floors</p>
+        <p class="font-display text-sm font-bold text-accent">Office floors</p>
         <h3 class="mt-1 text-xl font-bold">Offices</h3>
         <p class="mt-2 grow leading-7">Office space for companies, clinics and consultants, or to rent out to tenants.</p>
         <a class="btn-outline mt-5" data-wa="I am interested in an office in MAW Heights. Please share available units and the payment plan." href="https://wa.me/923457399984">Ask about offices</a>
       </article>
       <article class="card flex flex-col p-6">
-        <p class="font-display text-sm font-bold text-gold">Upper floors</p>
+        <p class="font-display text-sm font-bold text-accent">Upper floors</p>
         <h3 class="mt-1 text-xl font-bold">Apartments</h3>
         <p class="mt-2 grow leading-7">Studio, one-bed and two-bed apartments, to live in or to rent out.</p>
         <div class="mt-5 grid grid-cols-3 gap-2">
@@ -221,11 +222,11 @@
     <nav class="mt-8 border-t border-white/15 pt-6" aria-label="ZZ Enterprises channels">
       <p class="font-semibold">Follow ZZ Enterprises</p>
       <div class="mt-3 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.facebook.com/profile.php?id=61594509140952" target="_blank" rel="noopener" data-track="facebook_click">Facebook</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.instagram.com/zzenterprisesofficial/" target="_blank" rel="noopener" data-track="instagram_click">Instagram</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.tiktok.com/@zzenterprisesofficial" target="_blank" rel="noopener" data-track="tiktok_click">TikTok</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.youtube.com/channel/UCapRufSeIbh4c8MxdbVM1hw" target="_blank" rel="noopener" data-track="youtube_click">YouTube</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" data-wa="I would like to discuss a property requirement with ZZ Enterprises." href="https://wa.me/923457399984">WhatsApp</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.facebook.com/profile.php?id=61594509140952" target="_blank" rel="noopener" data-track="facebook_click">Facebook</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.instagram.com/zzenterprisesofficial/" target="_blank" rel="noopener" data-track="instagram_click">Instagram</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.tiktok.com/@zzenterprisesofficial" target="_blank" rel="noopener" data-track="tiktok_click">TikTok</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.youtube.com/channel/UCapRufSeIbh4c8MxdbVM1hw" target="_blank" rel="noopener" data-track="youtube_click">YouTube</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" data-wa="I would like to discuss a property requirement with ZZ Enterprises." href="https://wa.me/923457399984">WhatsApp</a>
       </div>
     </nav>
     <details id="privacy" class="mt-8 border-t border-white/15 pt-6 text-sm leading-6 text-white/80">
@@ -267,8 +268,8 @@ const UPDATES = [
   $("#stageNow").textContent = STAGES[now];
   $("#stages").innerHTML = STAGES.map((s, i) => {
     const state = i < now ? "Done" : i === now ? "Now" : "Next";
-    const cls = i === now ? "bg-navy text-white ring-navy" : i < now ? "bg-white text-navy ring-gold" : "bg-white text-charcoal/60 ring-navy/10";
-    return `<li class="rounded-2xl p-4 ring-2 ${cls}"><span class="text-xs font-semibold uppercase tracking-wider ${i === now ? "text-gold" : ""}">${state}</span><span class="mt-1 block font-display text-lg font-bold ${i === now ? "text-white" : ""}">${esc(s)}</span></li>`;
+    const cls = i === now ? "bg-navy text-white ring-navy" : i < now ? "bg-white text-navy ring-accent" : "bg-white text-charcoal/60 ring-navy/10";
+    return `<li class="rounded-2xl p-4 ring-2 ${cls}"><span class="text-xs font-semibold uppercase tracking-wider ${i === now ? "text-accent" : ""}">${state}</span><span class="mt-1 block font-display text-lg font-bold ${i === now ? "text-white" : ""}">${esc(s)}</span></li>`;
   }).join("");
   $("#updates").innerHTML = UPDATES.map((u) =>
     `<li class="card flex flex-col gap-1 p-5 sm:flex-row sm:gap-6"><span class="shrink-0 font-display font-bold text-brand-ink sm:w-40">${esc(u.date)}</span><span class="leading-7">${esc(u.text)}</span></li>`).join("");
