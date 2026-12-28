@@ -6,7 +6,7 @@
 <title>Watch Video | ZZ Enterprises</title>
 <meta name="description" content="Area videos from ZZ Enterprises for Park View City, Margalla Enclave and Bahria Enclave, Islamabad. Coming soon.">
 <link rel="canonical" href="https://zzenterprises.org/Video.html">
-<meta name="theme-color" content="#081728">
+<meta name="theme-color" content="#01325A">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZZ Enterprises">
@@ -27,14 +27,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
   @theme {
-    --color-navy: #081728;
-    --color-navy-soft: #0F3D68;
-    --color-brand: #0095D9;
-    --color-brand-light: #0EA5E9;
-    --color-brand-ink: #0369A1;
-    --color-gold: #C9A94E;
-    --color-charcoal: #26313D;
-    --color-mist: #F5FAFE;
+    /* ZZ Enterprises brand palette, from the logo: sky #01A7EC and ocean #015593 */
+    --color-navy: #01325A;        /* deep shade of the logo's ocean blue: dark bands, headings */
+    --color-navy-soft: #015593;   /* logo ocean blue: hover on dark */
+    --color-brand: #01A7EC;       /* logo sky blue */
+    --color-brand-light: #01A7EC; /* focus rings */
+    --color-brand-ink: #015593;   /* logo ocean blue: buttons and links */
+    --color-accent: #01A7EC;      /* logo sky blue: badges, highlights */
+    --color-charcoal: #15304A;    /* body text, dark shade of the logo blue */
+    --color-mist: #EAF6FD;        /* light tint of the logo sky blue: soft bands */
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   }
@@ -46,7 +47,7 @@
   @layer components {
     .wrap { @apply mx-auto w-full max-w-6xl px-5; }
     .eyebrow { @apply mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink; }
-    .eyebrow::before { content: ""; @apply h-px w-8 bg-gold; }
+    .eyebrow::before { content: ""; @apply h-px w-8 bg-accent; }
     .h2 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
     .btn-primary, .btn-navy, .btn-outline { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors; }
     .btn-primary { @apply bg-brand-ink text-white hover:bg-navy-soft; }
@@ -117,7 +118,7 @@
       <video id="areaVideo" class="h-full w-full bg-navy" controls playsinline preload="metadata"></video>
       <div id="videoSoon" class="absolute inset-0 grid place-content-center p-6 text-center text-white" hidden>
         <p id="videoSoonName" class="font-display text-2xl font-bold sm:text-3xl"></p>
-        <p class="mt-2 text-gold">Video coming soon</p>
+        <p class="mt-2 text-accent">Video coming soon</p>
       </div>
     </div>
 
@@ -147,11 +148,11 @@
 </main>
 
 <style>
-  .vtab{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.1rem;border-radius:.6rem;border:1px solid rgb(8 23 40 / .18);background:#fff;color:#081728;font-weight:600;font-size:.95rem;cursor:pointer}
-  .vtab-k{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:999px;background:#C9A94E;color:#081728;font-size:.8rem;font-weight:700}
-  .vtab[aria-selected="true"]{background:#081728;color:#fff;border-color:#081728}
-  .vspeed{min-width:3.5rem;min-height:2.75rem;border-radius:.6rem;border:1px solid rgb(8 23 40 / .18);background:#fff;color:#081728;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
-  .vspeed[aria-pressed="true"]{background:#C9A94E;border-color:#C9A94E;color:#081728}
+  .vtab{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.1rem;border-radius:.6rem;border:1px solid rgb(1 50 90 / .18);background:#fff;color:#01325A;font-weight:600;font-size:.95rem;cursor:pointer}
+  .vtab-k{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:999px;background:#01A7EC;color:#01325A;font-size:.8rem;font-weight:700}
+  .vtab[aria-selected="true"]{background:#01325A;color:#fff;border-color:#01325A}
+  .vspeed{min-width:3.5rem;min-height:2.75rem;border-radius:.6rem;border:1px solid rgb(1 50 90 / .18);background:#fff;color:#01325A;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+  .vspeed[aria-pressed="true"]{background:#01A7EC;border-color:#01A7EC;color:#01325A}
 </style>
 
 <script>
@@ -260,11 +261,11 @@
     <nav class="mt-8 border-t border-white/15 pt-6" aria-label="ZZ Enterprises channels">
       <p class="font-semibold">Follow ZZ Enterprises</p>
       <div class="mt-3 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.facebook.com/profile.php?id=61594509140952" target="_blank" rel="noopener" data-track="facebook_click">Facebook</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.instagram.com/zzenterprisesofficial/" target="_blank" rel="noopener" data-track="instagram_click">Instagram</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.tiktok.com/@zzenterprisesofficial" target="_blank" rel="noopener" data-track="tiktok_click">TikTok</a>
-        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" href="https://www.youtube.com/channel/UCapRufSeIbh4c8MxdbVM1hw" target="_blank" rel="noopener" data-track="youtube_click">YouTube</a>
-        <a data-src="VIDEO-FOOTER" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-gold hover:bg-white/10" data-wa="I would like to discuss a property requirement with ZZ Enterprises." href="https://wa.me/923457399984?text=Assalam-o-Alaikum.%20I%20would%20like%20to%20discuss%20a%20property%20requirement%20with%20ZZ%20Enterprises.%0A%0ARef%3A%20WEBSITE-VIDEO-FOOTER">WhatsApp</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.facebook.com/profile.php?id=61594509140952" target="_blank" rel="noopener" data-track="facebook_click">Facebook</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.instagram.com/zzenterprisesofficial/" target="_blank" rel="noopener" data-track="instagram_click">Instagram</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.tiktok.com/@zzenterprisesofficial" target="_blank" rel="noopener" data-track="tiktok_click">TikTok</a>
+        <a class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" href="https://www.youtube.com/channel/UCapRufSeIbh4c8MxdbVM1hw" target="_blank" rel="noopener" data-track="youtube_click">YouTube</a>
+        <a data-src="VIDEO-FOOTER" class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-sm font-semibold text-white hover:border-accent hover:bg-white/10" data-wa="I would like to discuss a property requirement with ZZ Enterprises." href="https://wa.me/923457399984?text=Assalam-o-Alaikum.%20I%20would%20like%20to%20discuss%20a%20property%20requirement%20with%20ZZ%20Enterprises.%0A%0ARef%3A%20WEBSITE-VIDEO-FOOTER">WhatsApp</a>
       </div>
     </nav>
     <details id="privacy" class="mt-8 border-t border-white/15 pt-6 text-sm leading-6 text-white/80">
