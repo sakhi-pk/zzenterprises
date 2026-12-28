@@ -363,7 +363,7 @@
       <div class="card p-5 text-charcoal sm:p-7 lg:col-span-3">
         <form id="calcPlan" role="tabpanel" aria-labelledby="calcTab-plan" class="grid gap-4 sm:grid-cols-2" onsubmit="return false">
           <label class="field sm:col-span-2">Total price (PKR)
-            <input class="input" id="cpPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" value="7500000">
+            <input class="input" id="cpPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" placeholder="Enter the price in Rs">
           </label>
           <label class="field">Down payment (%)
             <input class="input" id="cpDown" name="down" type="number" inputmode="decimal" min="0" max="100" step="any" value="25">
@@ -388,7 +388,7 @@
 
         <form id="calcInvest" role="tabpanel" aria-labelledby="calcTab-invest" class="hidden grid gap-4 sm:grid-cols-2" onsubmit="return false">
           <label class="field sm:col-span-2">Total price (PKR)
-            <input class="input" id="ciPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" value="7500000">
+            <input class="input" id="ciPrice" name="price" type="number" inputmode="numeric" min="0" step="1000" placeholder="Enter the price in Rs">
           </label>
           <label class="field">Transfer and other charges (PKR)
             <input class="input" id="ciCharges" name="charges" type="number" inputmode="numeric" min="0" step="1000" value="0">
@@ -1257,6 +1257,13 @@ const inventoryData = [
   };
 
   const renderCalc = () => {
+    if (!num(calcMode === "plan" ? "#cpPrice" : "#ciPrice")) {
+      $("#calcOut").innerHTML = `<div><dd class="text-base text-white/85">Enter the property price to see your figures.</dd></div>`;
+      $("#calcNote").textContent = "";
+      calcSummary = "I'd like help working out a payment plan for a property.";
+      $("#calcSend").href = waUrl(calcSummary);
+      return;
+    }
     const { rows, note } = calcMode === "plan" ? calcPlan() : calcInvest();
     $("#calcOut").innerHTML = rows.map(([k, v, sub], i) =>
       `<div class="${i === rows.length - 1 ? "border-t border-white/20 pt-3" : ""}"><dt class="text-sm text-white/75">${esc(k)}</dt><dd class="font-display text-2xl font-extrabold ${i === rows.length - 1 ? "text-accent" : "text-white"}">${esc(v)}</dd><dd class="text-xs text-white/60">${esc(sub)}</dd></div>`).join("");
